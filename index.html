@@ -1,14 +1,59 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ghost | Anonim Düşünce ve Fısıltı Alanı</title>
-  <meta name="description" content="Ghost - Kimliğinizi açığa çıkarmadan özgürce düşüncelerinizi, fısıltılarınızı ve seslerinizi paylaşın. Tam gizlilik ve anonimlik.">
+
+  <!-- ===== Meta Title & Description ===== -->
+  <title>Ghost – Anonim Fısıltı ve Düşünce Alanı | Gizli Sosyal Ağ</title>
+  <meta name="description" content="Ghost ile kimliğini gizle, özgürce fısılda. Anonim sesli & yazılı paylaşımlar, tam gizlilik. Google Play ve App Store'dan indir.">
+  <meta name="keywords" content="anonim sosyal medya, ghost uygulama, fısıltı, gizli paylaşım, sesli anonim">
+  <meta name="author" content="Ghost Sanctuary Team">
+  <meta name="robots" content="index, follow">
+
+  <!-- ===== Canonical ===== -->
+  <link rel="canonical" href="https://ghostapp-official.github.io/">
+
+  <!-- ===== Favicon ===== -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <!-- ===== Open Graph ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghostapp-official.github.io/">
+  <meta property="og:title" content="Ghost – Anonim Fısıltı ve Düşünce Alanı">
+  <meta property="og:description" content="Kimliğini değil, düşüncelerini paylaş. Anonim sesli & yazılı fısıltılar, tam gizlilik.">
+  <meta property="og:image" content="https://ghostapp-official.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ghost uygulaması – Anonim fısıltı platformu görseli">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Ghost">
+
+  <!-- ===== Twitter Card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghost – Anonim Fısıltı ve Düşünce Alanı">
+  <meta name="twitter:description" content="Kimliğini değil, düşüncelerini paylaş. Tam gizlilik.">
+  <meta name="twitter:image" content="https://ghostapp-official.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="Ghost uygulaması tanıtım görseli">
+
+  <!-- ===== Fonts ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ===== Analytics (placeholder – replace UA/G- ID) ===== -->
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+  </script>
+
   <style>
+    /* ===== Design Tokens ===== */
     :root {
       --bg: #090a0f;
       --card-bg: #12151d;
@@ -19,11 +64,9 @@
       --pink: #f72585;
       --purple: #7209b7;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -33,16 +76,125 @@
       display: flex;
       flex-direction: column;
     }
+
+    /* ===== Skip to content (accessibility) ===== */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 0;
+      background: var(--cyan);
+      color: #090a0f;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ===== Loading overlay ===== */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-ghost {
+      font-size: 52px;
+      animation: float 1.2s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== Cookie Banner ===== */
+    #cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1a1f2e;
+      border-top: 1px solid var(--card-border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 9000;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      transform: translateY(0);
+      transition: transform 0.3s;
+    }
+    #cookie-banner.hidden { transform: translateY(100%); display: none; }
+    #cookie-banner a { color: var(--cyan); }
+    .cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .cookie-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+    .cookie-btn:hover { opacity: 0.85; }
+    .cookie-accept { background: var(--cyan); color: #090a0f; }
+    .cookie-reject { background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); }
+
+    /* ===== Mobile sticky CTA ===== */
+    #mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      background: linear-gradient(to top, var(--bg) 60%, transparent);
+      z-index: 8000;
+    }
+    #mobile-cta a {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, var(--cyan), #00c4a7);
+      color: #090a0f;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0, 245, 212, 0.35);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    #mobile-cta a:active { transform: scale(0.98); }
+    @media (max-width: 768px) {
+      #mobile-cta { display: block; }
+      body { padding-bottom: 80px; }
+    }
+
+    /* ===== Layout ===== */
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 40px 24px;
       flex: 1;
     }
+
+    /* ===== Header / Hero ===== */
     header {
       text-align: center;
-      margin-bottom: 50px;
-      padding-top: 30px;
+      margin-bottom: 60px;
+      padding-top: 40px;
     }
     .badge {
       display: inline-flex;
@@ -55,66 +207,131 @@
       padding: 6px 16px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     h1 {
-      font-size: 42px;
+      font-size: clamp(36px, 6vw, 52px);
       font-weight: 800;
-      letter-spacing: -1px;
+      letter-spacing: -1.5px;
       background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      line-height: 1.1;
     }
     .subtitle {
-      font-size: 18px;
+      font-size: clamp(15px, 2.5vw, 18px);
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
+      max-width: 580px;
+      margin: 0 auto 32px;
     }
+
+    /* ===== Hero CTA Buttons ===== */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .btn-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--cyan), #00c4a7);
+      color: #090a0f;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 20px rgba(0, 245, 212, 0.3);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-cta-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      color: var(--text);
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid var(--card-border);
+      transition: all 0.2s;
+    }
+    .btn-cta-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    /* ===== Feature Cards ===== */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
-      margin: 40px 0;
+      margin: 48px 0;
     }
     .card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 26px;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 245, 212, 0.4);
-    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(0, 245, 212, 0.4); }
     .card-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       margin-bottom: 16px;
       background: rgba(0, 245, 212, 0.1);
+    }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--text-muted); }
+
+    /* ===== App preview image ===== */
+    .app-preview {
+      margin: 32px auto;
+      max-width: 320px;
+      display: block;
+      border-radius: 24px;
+      box-shadow: 0 16px 48px rgba(0, 245, 212, 0.15);
+      width: 100%;
+      height: auto;
+    }
+
+    /* ===== Social proof strip ===== */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px 40px;
+      margin: 40px 0;
+      padding: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
       color: var(--cyan);
+      display: block;
     }
-    .card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .card p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ===== Nav Links ===== */
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       margin: 40px 0 20px;
     }
     .btn {
@@ -124,75 +341,229 @@
       background: var(--card-bg);
       color: var(--text);
       text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 14px;
+      padding: 12px 22px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       border: 1px solid var(--card-border);
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
-    .btn:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(0, 245, 212, 0.05);
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 245, 212, 0.05); }
+    .btn-danger { border-color: rgba(247, 37, 133, 0.4); color: var(--pink); }
+    .btn-danger:hover { background: rgba(247, 37, 133, 0.1); border-color: var(--pink); color: #ff5ba8; }
+
+    /* ===== Contact section ===== */
+    .contact-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      margin: 40px 0;
+      text-align: center;
     }
-    .btn-danger {
-      border-color: rgba(247, 37, 133, 0.4);
-      color: var(--pink);
-    }
-    .btn-danger:hover {
-      background: rgba(247, 37, 133, 0.1);
-      border-color: var(--pink);
-      color: #ff5ba8;
-    }
+    .contact-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .contact-section p { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+    .contact-section a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .contact-section a:hover { text-decoration: underline; }
+
+    /* ===== Footer ===== */
     footer {
       border-top: 1px solid var(--card-border);
       text-align: center;
-      padding: 30px 20px;
+      padding: 28px 20px;
       font-size: 13px;
       color: var(--text-muted);
     }
-    footer a {
-      color: var(--cyan);
-      text-decoration: none;
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .container { padding: 28px 16px; }
+      header { margin-bottom: 40px; }
+      .cta-group { flex-direction: column; align-items: center; }
+      .btn-cta-primary, .btn-cta-secondary { width: 100%; justify-content: center; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">👻 Anonim & Güvenli Sosyal Ağ</div>
-      <h1>Ghost</h1>
-      <p class="subtitle">Kimliğini değil, düşüncelerini paylaş. Gerçek adın veya profilin olmadan tamamen anonim fısılda ve yankı bul.</p>
-    </header>
 
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">🔒</div>
-        <h3>Tam Anonimlik</h3>
-        <p>Profil fotoğrafı, gerçek ad veya telefon numarası yok. Yalnızca senin seçtiğin mahlasın ve fısıltıların var.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🎙️</div>
-        <h3>Sesli Fısıltılar</h3>
-        <p>Düşüncelerini sadece metinle değil, ses dalgaları ve fısıltılarla anlat. Sesin anlık kaydedilir ve paylaşılır.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🛡️</div>
-        <h3>Gizlilik ve Kontrol</h3>
-        <p>İçeriklerin ve hesabın tamamen senin kontrolünde. İstediğin zaman hesabını ve tüm verilerini anında silebilirsin.</p>
-      </div>
-    </div>
+  <!-- Skip to main content for screen readers -->
+  <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
 
-    <div class="nav-links">
-      <a href="privacy.html" class="btn">📄 Gizlilik Politikası (Privacy Policy)</a>
-      <a href="terms.html" class="btn">📜 Kullanım Koşulları (Terms)</a>
-      <a href="delete-account.html" class="btn btn-danger">🗑️ Hesap & Veri Silme Talebi</a>
+  <!-- ===== Page Loader ===== -->
+  <div id="page-loader" role="status" aria-label="Sayfa yükleniyor">
+    <span class="loader-ghost" aria-hidden="true">👻</span>
+  </div>
+
+  <!-- ===== Cookie Banner ===== -->
+  <div id="cookie-banner" role="dialog" aria-label="Çerez bildirimi" aria-live="polite">
+    <p>🍪 Bu site, analitik ve kullanıcı deneyimini iyileştirmek amacıyla çerezler kullanmaktadır.
+      <a href="privacy.html">Gizlilik Politikamızı</a> okuyun.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-reject" onclick="dismissCookie('rejected')">Reddet</button>
+      <button class="cookie-btn cookie-accept" onclick="dismissCookie('accepted')">Kabul Et</button>
     </div>
   </div>
 
+  <!-- ===== Mobile Sticky CTA ===== -->
+  <div id="mobile-cta" aria-label="Uygulamayı indir">
+    <a href="https://play.google.com/store/apps/details?id=com.ghostsanctuary.app"
+       rel="noopener"
+       aria-label="Ghost uygulamasını Google Play'den indir">
+      📲 Hemen İndir – Ücretsiz
+    </a>
+  </div>
+
+  <!-- ===== Main Content ===== -->
+  <div class="container" id="main-content">
+    <header>
+      <div class="badge" aria-label="Uygulama kategorisi">👻 Anonim &amp; Güvenli Sosyal Ağ</div>
+      <h1>Kimliğin değil,<br>düşüncelerin konuşsun</h1>
+      <p class="subtitle">
+        Gerçek adın veya profilin olmadan tamamen anonim fısılda.
+        Sesli fısıltılar, özel düşünceler, tam gizlilik.
+      </p>
+
+      <!-- ===== Hero CTA ===== -->
+      <div class="cta-group">
+        <a href="https://play.google.com/store/apps/details?id=com.ghostsanctuary.app"
+           class="btn-cta-primary"
+           rel="noopener"
+           aria-label="Ghost uygulamasını Google Play Store'dan indir">
+          ▶️ Google Play'den İndir
+        </a>
+        <a href="https://apps.apple.com/app/ghost-sanctuary/id000000000"
+           class="btn-cta-secondary"
+           rel="noopener"
+           aria-label="Ghost uygulamasını Apple App Store'dan indir">
+           App Store'dan İndir
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== Stats ===== -->
+    <div class="stats-row" role="region" aria-label="Uygulama istatistikleri">
+      <div class="stat">
+        <span class="stat-value">100%</span>
+        <div class="stat-label">Anonim</div>
+      </div>
+      <div class="stat">
+        <span class="stat-value">0</span>
+        <div class="stat-label">Gerçek Veri Toplanmaz</div>
+      </div>
+      <div class="stat">
+        <span class="stat-value">24/7</span>
+        <div class="stat-label">Anlık Paylaşım</div>
+      </div>
+      <div class="stat">
+        <span class="stat-value">🔒</span>
+        <div class="stat-label">KVKK &amp; GDPR Uyumlu</div>
+      </div>
+    </div>
+
+    <!-- ===== Feature Cards ===== -->
+    <section aria-label="Özellikler">
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Kilit ikonu">🔒</div>
+          <h3>Tam Anonimlik</h3>
+          <p>Profil fotoğrafı, gerçek ad veya telefon numarası yok. Yalnızca senin seçtiğin mahlasın ve fısıltıların var.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Mikrofon ikonu">🎙️</div>
+          <h3>Sesli Fısıltılar</h3>
+          <p>Düşüncelerini sadece metinle değil, ses dalgaları ve fısıltılarla anlat. Sesin anlık kaydedilir ve paylaşılır.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Kalkan ikonu">🛡️</div>
+          <h3>Gizlilik ve Kontrol</h3>
+          <p>İçeriklerin ve hesabın tamamen senin kontrolünde. İstediğin zaman tüm verilerini anında silebilirsin.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Hayalet ikonu">👻</div>
+          <h3>Sanctuary Ruhu</h3>
+          <p>Hayaletler gibi görünmez ol; ama sesini duyur. Güvenli alanında istediğin gibi ifade et.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Bulut ikonu">☁️</div>
+          <h3>Bulut Senkronizasyon</h3>
+          <p>Fısıltılarını cihazlar arası senkronize et. Verilerini şifreli Supabase altyapısında güvenle sakla.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" role="img" aria-label="Yapay zeka ikonu">🤖</div>
+          <h3>AI Moderasyon</h3>
+          <p>Yapay zeka destekli içerik filtreleme ile güvenli ve saygılı bir topluluk ortamı sağlanır.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Contact Section ===== -->
+    <section class="contact-section" aria-label="İletişim bilgileri">
+      <h2>📬 İletişim</h2>
+      <p>Sorularınız, geri bildirimleriniz veya iş birlikleri için bizimle iletişime geçin:</p>
+      <p>
+        <a href="mailto:contact.ghostapp@gmail.com" aria-label="E-posta gönder: contact.ghostapp@gmail.com">
+          📧 contact.ghostapp@gmail.com
+        </a>
+      </p>
+      <p style="margin-top: 8px; font-size: 13px;">
+        Geliştirici: <strong style="color: var(--text);">Ghost Sanctuary Team</strong>
+      </p>
+    </section>
+
+    <!-- ===== Nav Links ===== -->
+    <nav class="nav-links" aria-label="Yasal sayfalar">
+      <a href="privacy.html" class="btn" aria-label="Gizlilik Politikasını oku">📄 Gizlilik Politikası</a>
+      <a href="terms.html" class="btn" aria-label="Kullanım Koşullarını oku">📜 Kullanım Koşulları</a>
+      <a href="child-safety.html" class="btn" aria-label="Çocuk Güvenliği Standartlarını oku">🛡️ Çocuk Güvenliği (CSAE)</a>
+      <a href="delete-account.html" class="btn btn-danger" aria-label="Hesap ve veri silme talebi">🗑️ Hesap &amp; Veri Silme</a>
+    </nav>
+  </div>
+
+  <!-- ===== Footer ===== -->
   <footer>
-    <p>&copy; 2026 Ghost Sanctuary. Tüm hakları saklıdır. | İletişim: <a href="mailto:contact.ghostapp@gmail.com">contact.ghostapp@gmail.com</a></p>
+    <p>
+      &copy; 2026 Ghost Sanctuary. Tüm hakları saklıdır. &nbsp;|&nbsp;
+      <a href="privacy.html">Gizlilik</a> &nbsp;|&nbsp;
+      <a href="terms.html">Kullanım Koşulları</a> &nbsp;|&nbsp;
+      <a href="mailto:contact.ghostapp@gmail.com">contact.ghostapp@gmail.com</a>
+    </p>
   </footer>
+
+  <script>
+    // ===== Page Loader =====
+    window.addEventListener('load', function () {
+      const loader = document.getElementById('page-loader');
+      loader.classList.add('hidden');
+    });
+
+    // ===== Cookie Banner =====
+    (function () {
+      const consent = localStorage.getItem('ghost_cookie_consent');
+      if (consent) {
+        document.getElementById('cookie-banner').classList.add('hidden');
+      }
+    })();
+
+    function dismissCookie(choice) {
+      localStorage.setItem('ghost_cookie_consent', choice);
+      document.getElementById('cookie-banner').classList.add('hidden');
+
+      // If accepted, enable analytics
+      if (choice === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    }
+
+    // ===== Mobile CTA: hide when cookie banner visible =====
+    (function () {
+      const consent = localStorage.getItem('ghost_cookie_consent');
+      if (!consent) {
+        // shift mobile CTA up slightly so it doesn't overlap cookie banner on mobile
+        document.getElementById('mobile-cta').style.bottom = '80px';
+      }
+    })();
+  </script>
 </body>
 </html>

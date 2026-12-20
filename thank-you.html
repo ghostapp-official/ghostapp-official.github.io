@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talebiniz Alındı | Ghost</title>
+  <meta name="description" content="Ghost hesap silme talebiniz başarıyla alındı. 48 saat içinde işleme koyulacaktır.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: #12151d;
+      --card-border: #1f2533;
+      --text: #f0f3f8;
+      --text-muted: #8b95a8;
+      --cyan: #00f5d4;
+      --green: #22d3a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 48px 36px;
+    }
+    .check-icon {
+      width: 72px;
+      height: 72px;
+      background: rgba(0, 245, 212, 0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 24px;
+      border: 2px solid rgba(0, 245, 212, 0.3);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .highlight {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .info-row {
+      background: rgba(0, 245, 212, 0.06);
+      border: 1px solid rgba(0, 245, 212, 0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #c9d2e0;
+      margin: 20px 0 28px;
+      text-align: left;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cyan);
+      color: #090a0f;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .btn-home:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="check-icon" role="img" aria-label="Onay işareti">✅</div>
+    <h1>Talebiniz Alındı!</h1>
+    <p>Hesap ve veri silme talebiniz başarıyla iletildi. En kısa sürede işleme koyulacaktır.</p>
+    <div class="info-row">
+      📅 <span class="highlight">48 saat</span> içinde verileriniz Supabase veritabanımızdan kalıcı olarak silinecektir.<br><br>
+      📧 Sorularınız için: <a href="mailto:contact.ghostapp@gmail.com" style="color: var(--cyan);">contact.ghostapp@gmail.com</a>
+    </div>
+    <a href="index.html" class="btn-home">🏠 Ana Sayfaya Dön</a>
+  </div>
+</body>
+</html>

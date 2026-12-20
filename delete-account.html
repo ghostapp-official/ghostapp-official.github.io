@@ -1,10 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ghost | Hesap ve Veri Silme Talebi (Account Deletion)</title>
+  <title>Ghost | Hesap ve Veri Silme Talebi</title>
   <meta name="description" content="Ghost uygulaması hesap ve ilişkili veri silme talep sayfası. Google Play ve App Store standartlarına uygundur.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ghost – Hesap Silme Talebi">
+  <meta property="og:description" content="Ghost hesap ve veri silme talebi. KVKK ve GDPR uyumlu.">
+  <meta property="og:image" content="https://ghostapp-official.github.io/og-image.png">
+  <meta property="og:image:alt" content="Ghost uygulaması logo">
+  <meta property="og:url" content="https://ghostapp-official.github.io/delete-account.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,6 +25,8 @@
       --text-muted: #8b95a8;
       --cyan: #00f5d4;
       --pink: #f72585;
+      --red-border: rgba(247, 37, 133, 0.6);
+      --error-bg: rgba(247, 37, 133, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -24,7 +34,7 @@
       color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.7;
-      padding: 40px 20px;
+      padding: 40px 20px 60px;
     }
     .container {
       max-width: 760px;
@@ -38,24 +48,18 @@
       .container { padding: 24px 18px; }
     }
     .back-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--cyan);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 24px;
     }
-    h1 {
-      font-size: 30px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 28px;
-    }
+    .back-link:hover { text-decoration: underline; }
+    h1 { font-size: 30px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
     .info-card {
       background: rgba(247, 37, 133, 0.06);
       border: 1px solid rgba(247, 37, 133, 0.25);
@@ -63,16 +67,9 @@
       padding: 20px;
       margin-bottom: 28px;
     }
-    .info-card h3 {
-      color: var(--pink);
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .info-card ul {
-      margin-left: 20px;
-      color: #cbd5e1;
-      font-size: 14px;
-    }
+    .info-card h3 { color: var(--pink); font-size: 16px; margin-bottom: 10px; }
+    .info-card ul { margin-left: 20px; color: #cbd5e1; font-size: 14px; }
+    .info-card li { margin-bottom: 6px; }
     .step-box {
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--card-border);
@@ -80,22 +77,13 @@
       padding: 22px;
       margin-bottom: 24px;
     }
-    .step-box h2 {
-      font-size: 18px;
-      color: var(--cyan);
-      margin-bottom: 12px;
-    }
-    .step-box p, .step-box li {
-      font-size: 14px;
-      color: #c9d2e0;
-    }
-    .step-box ol {
-      margin-left: 20px;
-      margin-top: 8px;
-    }
-    .form-group {
-      margin-bottom: 18px;
-    }
+    .step-box h2 { font-size: 18px; color: var(--cyan); margin-bottom: 12px; }
+    .step-box p, .step-box li { font-size: 14px; color: #c9d2e0; }
+    .step-box ol { margin-left: 20px; margin-top: 8px; }
+    .step-box ol li { margin-bottom: 4px; }
+
+    /* ===== Form ===== */
+    .form-group { margin-bottom: 20px; }
     label {
       display: block;
       font-size: 13.5px;
@@ -103,6 +91,7 @@
       margin-bottom: 6px;
       color: #e2e8f0;
     }
+    label .req { color: var(--pink); margin-left: 2px; }
     input, textarea {
       width: 100%;
       padding: 12px 14px;
@@ -112,11 +101,28 @@
       color: #fff;
       font-family: inherit;
       font-size: 14px;
+      transition: border-color 0.2s;
     }
     input:focus, textarea:focus {
       outline: none;
       border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.1);
     }
+    /* Error state */
+    input.has-error, textarea.has-error {
+      border-color: var(--pink) !important;
+      background: var(--error-bg);
+    }
+    .field-error {
+      display: none;
+      color: var(--pink);
+      font-size: 12.5px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .field-error.visible { display: block; }
+
+    /* Submit button */
     .btn-submit {
       width: 100%;
       background: var(--pink);
@@ -127,32 +133,65 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
     }
-    .btn-submit:hover {
-      opacity: 0.9;
+    .btn-submit:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Loading spinner */
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
     }
+    .btn-submit.loading .spinner { display: inline-block; }
+    .btn-submit.loading .btn-label { opacity: 0.7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Form-level error alert */
+    #form-alert {
+      display: none;
+      background: var(--error-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #ffb3c6;
+      margin-bottom: 16px;
+    }
+    #form-alert.visible { display: block; }
+
     .footer-note {
       text-align: center;
       margin-top: 30px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
+    .footer-note a { color: var(--cyan); }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="index.html" class="back-link">&larr; Ana Sayfaya Dön</a>
-    <h1>Ghost Hesap & Veri Silme Talebi</h1>
-    <p class="subtitle">Google Play Store & Apple App Store Veri Güvenliği Politikası Uyarınca Hazırlanmıştır.</p>
+    <a href="index.html" class="back-link" aria-label="Ana sayfaya dön">← Ana Sayfaya Dön</a>
+    <h1>Ghost Hesap &amp; Veri Silme Talebi</h1>
+    <p class="subtitle">Google Play Store &amp; Apple App Store Veri Güvenliği Politikası Uyarınca Hazırlanmıştır.</p>
 
-    <div class="info-card">
+    <div class="info-card" role="note">
       <h3>⚠️ Silme İşlemi Neleri Kapsar?</h3>
       <ul>
         <li>Google hesabınızla ilişkili oturum belirteçleri ve bağlantılar kalıcı olarak koparılır.</li>
         <li>Ghost üzerinde paylaştığınız tüm fısıltılar, ses kayıtları ve yanıtlar veritabanından kalıcı olarak silinir.</li>
         <li>Oylarınız, yer imleriniz ve uygulama içi envanter/köz kayıtlarınız tamamen sıfırlanır.</li>
-        <li>Bu işlem geri alınamaz.</li>
+        <li><strong>Bu işlem geri alınamaz.</strong></li>
       </ul>
     </div>
 
@@ -165,55 +204,121 @@
         <li>Sağ üstteki <strong>Ayarlar (Dişli)</strong> simgesine dokunun.</li>
         <li>En alttaki <strong>"Hesabımı ve Verilerimi Sil"</strong> seçeneğini seçip onaylayın.</li>
       </ol>
-      <p style="margin-top: 8px; color: var(--cyan);"><em>İşlem anında gerçekleştirilir ve tüm verileriniz sunuculardan derhal silinir.</em></p>
+      <p style="margin-top: 10px; color: var(--cyan);"><em>İşlem anında gerçekleştirilir ve tüm verileriniz sunuculardan derhal silinir.</em></p>
     </div>
 
     <div class="step-box">
       <h2>Yöntem 2: Web Üzerinden Silme Talebi Gönderme</h2>
       <p>Uygulamayı sildiyseniz veya cihazınıza erişemiyorsanız aşağıdaki formu kullanarak silme talebinizi iletebilirsiniz:</p>
-      
-      <form id="deleteForm" onsubmit="handleFormSubmit(event)" style="margin-top: 16px;">
+
+      <!-- Form-level error alert -->
+      <div id="form-alert" role="alert" aria-live="assertive">
+        ⚠️ Lütfen gerekli alanları doldurun ve geçerli bir e-posta adresi girin.
+      </div>
+
+      <form id="deleteForm" onsubmit="handleFormSubmit(event)" style="margin-top: 16px;" novalidate aria-label="Hesap silme formu">
         <div class="form-group">
-          <label for="email">Google Hesabı E-postanız:</label>
-          <input type="email" id="email" required placeholder="ornek@gmail.com">
+          <label for="email">Google Hesabı E-postanız:<span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required
+                 placeholder="ornek@gmail.com"
+                 autocomplete="email"
+                 aria-required="true"
+                 aria-describedby="email-error">
+          <span class="field-error" id="email-error" role="alert">Lütfen geçerli bir e-posta adresi girin.</span>
         </div>
         <div class="form-group">
-          <label for="handle">Anonim Mahlasınız (Biliyorsanız):</label>
-          <input type="text" id="handle" placeholder="@mahlasiniz">
+          <label for="handle">Anonim Mahlasınız <span style="color: var(--text-muted); font-weight:400;">(Biliyorsanız)</span>:</label>
+          <input type="text" id="handle" name="handle" placeholder="@mahlasiniz" autocomplete="off">
         </div>
         <div class="form-group">
-          <label for="note">Ek Açıklama (İsteğe bağlı):</label>
-          <textarea id="note" rows="3" placeholder="Örn: Uygulamayı sildim, tüm kayıtlarımın silinmesini rica ediyorum."></textarea>
+          <label for="note">Ek Açıklama <span style="color: var(--text-muted); font-weight:400;">(İsteğe bağlı)</span>:</label>
+          <textarea id="note" name="note" rows="3"
+                    placeholder="Örn: Uygulamayı sildim, tüm kayıtlarımın silinmesini rica ediyorum."></textarea>
         </div>
-        <button type="submit" class="btn-submit">Hesap ve Veri Silme Talebini İlet</button>
+
+        <button type="submit" class="btn-submit" id="submit-btn" aria-label="Hesap ve veri silme talebini gönder">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn-label">Hesap ve Veri Silme Talebini İlet</span>
+        </button>
       </form>
     </div>
 
     <div class="footer-note">
       Talepleriniz en geç 48 saat içinde incelenir ve Supabase bulut veritabanımızdan kalıcı olarak imha edilir.<br>
-      Doğrudan destek: <a href="mailto:contact.ghostapp@gmail.com" style="color: var(--cyan);">contact.ghostapp@gmail.com</a>
+      Doğrudan destek: <a href="mailto:contact.ghostapp@gmail.com">contact.ghostapp@gmail.com</a>
     </div>
   </div>
 
   <script>
+    // ===== Form validation & submit =====
     function handleFormSubmit(e) {
       e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const handle = document.getElementById('handle').value.trim();
-      const note = document.getElementById('note').value.trim();
 
-      const subject = encodeURIComponent('Ghost - Hesap ve Veri Silme Talebi: ' + email);
+      const emailEl  = document.getElementById('email');
+      const emailErr = document.getElementById('email-error');
+      const formAlert = document.getElementById('form-alert');
+      const submitBtn = document.getElementById('submit-btn');
+
+      let valid = true;
+
+      // Reset
+      emailEl.classList.remove('has-error');
+      emailErr.classList.remove('visible');
+      formAlert.classList.remove('visible');
+
+      // Validate email
+      const emailVal = emailEl.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailVal || !emailPattern.test(emailVal)) {
+        emailEl.classList.add('has-error');
+        emailErr.classList.add('visible');
+        emailEl.focus();
+        valid = false;
+      }
+
+      if (!valid) {
+        formAlert.classList.add('visible');
+        return;
+      }
+
+      // Show loading state
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      const handle = document.getElementById('handle').value.trim();
+      const note   = document.getElementById('note').value.trim();
+
+      const subject = encodeURIComponent('Ghost - Hesap ve Veri Silme Talebi: ' + emailVal);
       const body = encodeURIComponent(
         'Merhaba Ghost Ekibi,\n\n' +
         'Ghost hesabımdaki tüm verilerin ve içeriklerin kalıcı olarak silinmesini talep ediyorum.\n\n' +
-        'E-posta: ' + email + '\n' +
+        'E-posta: ' + emailVal + '\n' +
         'Mahlas: ' + (handle || 'Belirtilmedi') + '\n' +
         'Ek Not: ' + (note || 'Yok') + '\n\n' +
         'Saygılarımla.'
       );
 
-      window.location.href = 'mailto:contact.ghostapp@gmail.com?subject=' + subject + '&body=' + body;
+      // Open mail client, then redirect to thank-you
+      setTimeout(function () {
+        window.location.href = 'mailto:contact.ghostapp@gmail.com?subject=' + subject + '&body=' + body;
+        // Redirect to thank-you after short delay
+        setTimeout(function () {
+          window.location.href = 'thank-you.html';
+        }, 800);
+      }, 400);
     }
+
+    // Live validation feedback
+    document.getElementById('email').addEventListener('input', function () {
+      if (this.classList.contains('has-error')) {
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (pattern.test(this.value.trim())) {
+          this.classList.remove('has-error');
+          document.getElementById('email-error').classList.remove('visible');
+          document.getElementById('form-alert').classList.remove('visible');
+        }
+      }
+    });
   </script>
 </body>
 </html>

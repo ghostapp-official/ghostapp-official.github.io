@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 – Sayfa Bulunamadı | Ghost</title>
+  <meta name="description" content="Aradığınız sayfa bulunamadı. Ghost ana sayfasına dönün.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: #12151d;
+      --card-border: #1f2533;
+      --text: #f0f3f8;
+      --text-muted: #8b95a8;
+      --cyan: #00f5d4;
+      --pink: #f72585;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .content {
+      max-width: 480px;
+    }
+    .ghost-emoji {
+      font-size: 80px;
+      display: block;
+      margin-bottom: 24px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    h1 {
+      font-size: 80px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 40%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -4px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cyan);
+      color: #090a0f;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .btn-home:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <span class="ghost-emoji" role="img" aria-label="Hayalet emoji">👻</span>
+    <h1>404</h1>
+    <h2>Bu sayfa kaybolmuş gibi görünüyor!</h2>
+    <p>Aradığınız sayfa taşınmış, silinmiş veya hiç var olmamış olabilir. Hayaletler gibi bazen buharlaşıyorlar.</p>
+    <a href="index.html" class="btn-home">🏠 Ana Sayfaya Dön</a>
+  </div>
+</body>
+</html>
